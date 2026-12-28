@@ -1,0 +1,7 @@
+Old Version Laravel 8 : 
+
+Found 141 security vulnerability advisories affecting 
+
+After Upgrading to Laravel 10 :
+
+Found 40 security vulnerability advisories affecting

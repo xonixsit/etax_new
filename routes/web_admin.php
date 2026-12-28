@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AboutPageController;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\ClientListController;
+use App\Http\Controllers\Admin\DataTeamDashboardController;
 use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\FileStatusController;
 use App\Http\Controllers\Admin\HomePageController;
@@ -85,6 +86,8 @@ Route::group(['middleware' => ['auth', AdminMiddleware::class], 'prefix' => 'adm
 
     Route::get('referrals', [ReferralController::class, 'index'])->name('referrals.index');
     Route::get('referrals/{refer}/delete', [ReferralController::class, 'delete'])->name('referrals.delete');
+
+    Route::get('data-team', [DataTeamDashboardController::class, 'index'])->name('data_team.dashboard');
 
     Route::get('stripe', [StripeController::class, 'dashboard'])->name('stripe.dashboard');
 

@@ -27,6 +27,14 @@ return [
         ]
     ],
 
+    'admin.invoice.show' => [
+        'text' => 'View Invoice Details',
+        'url' => route('admin.invoice.index'),
+        'icon' => 'fa fa-file-invoice-dollar',
+        'type' => 'single',
+        'submenu' => []
+    ],
+
 //    "admin.file" => [
 //        'text' => 'File Status',
 //        'url' => null,
@@ -128,6 +136,14 @@ return [
         'submenu' => []
     ],
 
+    'admin.data_team.view' => [
+        'text' => 'Data Team - Successful Payments',
+        'url' => route('admin.data_team.dashboard'),
+        'icon' => 'fa fa-chart-bar',
+        'type' => 'single',
+        'submenu' => []
+    ],
+
     'admin.stripe' => [
         'text' => 'Stripe',
         'url' => route('admin.stripe.dashboard'),
@@ -139,5 +155,3 @@ return [
 ];
 
 ?>
-
-

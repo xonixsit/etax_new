@@ -1,7 +1,7 @@
 backup.zip                                  error_docs           httpdocs_bkp    logs                        v1_files
 -bash-4.2$ cd httpdocs
 -bash-4.2$ composer audit --no-dev
-Laravel 8 : Found 141 security vulnerability advisories affecting 21 packages:
+Old Version Laravel 8 : Found 141 security vulnerability advisories affecting 21 packages:
 +-------------------+----------------------------------------------------------------------------------+
 | Package           | egulias/email-validator                                                          |
 | Severity          | high                                                                             |
