@@ -20,6 +20,12 @@ class InvoiceController extends Controller
 
     public function index(Builder $dataTable)
     {
+        $hasPermission = auth()->user()->hasPermission('admin.invoice.show');
+        
+        if (!$hasPermission) {
+            abort(403, 'Unauthorized access to invoices.');
+        }
+
         $invoices = Invoice::orderBy('updated_at', 'desc')->get();
 
         $invCollect = collect();
@@ -48,9 +54,14 @@ class InvoiceController extends Controller
 
         if (request()->ajax()) {
             return DataTables::collection($invCollect)
-                ->addColumn('action', function ($invoice) {
-
-
+                ->addColumn('action', function ($invoice) use ($hasPermission) {
+                    if (!$hasPermission) {
+                        // Staff sees only view button
+                        return '<div class="d-flex">' . 
+                            '<a href="' . route('invoice.show', ($invoice['id'] * $this->encrypt)) . '" class="btn btn-xs btn-warning btn-sm"><i class="fa fa-eye"></i> View</a>' .
+                            '</div>';
+                    }
+                    
                     $view = '<a href="' . route('invoice.show', ($invoice['id'] * $this->encrypt)) . '" class="btn btn-xs btn-warning btn-sm"><i class="fa fa-eye"></i> View</a>';
                     if ($invoice['status'] != 'paid')
                         $view .= '<a href="' . route('admin.invoice.edit', ['user' => $invoice['user_id'], 'year' => $invoice['year']]) . '" class="btn btn-xs btn-primary btn-sm ml-2"><i class="fa fa-edit"></i> Edit</a>';
@@ -64,17 +75,28 @@ class InvoiceController extends Controller
                 ->make(true);
         }
 
-        $dataTable->columns([
-            ['data' => 'invoice_to', 'name' => 'invoice_to', 'title' => 'Invoice To'],
-            ['data' => 'title', 'name' => 'title', 'title' => 'Title'],
-            ['data' => 'description', 'name' => 'description', 'title' => 'Description'],
-            ['data' => 'invoice_id', 'name' => 'invoice_id', 'title' => 'Invoice ID'],
-            ['data' => 'amount', 'name' => 'amount', 'title' => 'Amount'],
-            ['data' => 'status', 'name' => 'status', 'title' => 'Status'],
-            ['data' => 'added_by', 'name' => 'added_by', 'title' => 'Added By'],
-            ['data' => 'datetime', 'name' => 'datetime', 'title' => 'DateTime'],
-            ['data' => 'action', 'name' => 'action', 'title' => 'Action', 'orderable' => false, 'searchable' => false],
-        ]);
+        // Define columns - admin sees all, staff sees limited
+        if ($hasPermission) {
+            $dataTable->columns([
+                ['data' => 'invoice_to', 'name' => 'invoice_to', 'title' => 'Invoice To'],
+                ['data' => 'title', 'name' => 'title', 'title' => 'Title'],
+                ['data' => 'description', 'name' => 'description', 'title' => 'Description'],
+                ['data' => 'invoice_id', 'name' => 'invoice_id', 'title' => 'Invoice ID'],
+                ['data' => 'amount', 'name' => 'amount', 'title' => 'Amount'],
+                ['data' => 'status', 'name' => 'status', 'title' => 'Status'],
+                ['data' => 'added_by', 'name' => 'added_by', 'title' => 'Added By'],
+                ['data' => 'datetime', 'name' => 'datetime', 'title' => 'DateTime'],
+                ['data' => 'action', 'name' => 'action', 'title' => 'Action', 'orderable' => false, 'searchable' => false],
+            ]);
+        } else {
+            // Staff can only see: Invoice To, Title, Status
+            $dataTable->columns([
+                ['data' => 'invoice_to', 'name' => 'invoice_to', 'title' => 'Invoice To'],
+                ['data' => 'title', 'name' => 'title', 'title' => 'Title'],
+                ['data' => 'status', 'name' => 'status', 'title' => 'Status'],
+                ['data' => 'action', 'name' => 'action', 'title' => 'Action', 'orderable' => false, 'searchable' => false],
+            ]);
+        }
 
         return view('admin.invoice.index', compact('dataTable'));
     }
@@ -90,6 +112,15 @@ class InvoiceController extends Controller
         $id = $id / $this->encrypt;
         $invoice = Invoice::findOrFail($id);
         $invoiceItems = InvoiceItem::where('invoice_id', $invoice->id)->get();
+        
+        // Check if staff has permission to view sensitive information
+        $hasPermission = auth()->user()->hasPermission('admin.invoice.show');
+        
+        if (!$hasPermission) {
+            // Staff can view invoice but only sees name and file number
+            return view('admin.invoice.staff_view', compact('invoice', 'invoiceItems'));
+        }
+        
         return view('admin.invoice.view', compact('invoice', 'invoiceItems'));
     }
 

@@ -31,7 +31,20 @@ class User extends Authenticatable
 
     public function scopeHasPermission($value)
     {
+    }
 
+    /**
+     * Check if user has a specific permission
+     */
+    public function hasPermission($permissionKey)
+    {
+        $permission = $this->permissions()->first();
+        if (!$permission || empty($permission->details)) {
+            return false;
+        }
+
+        $permissions = json_decode($permission->details, true);
+        return in_array($permissionKey, $permissions);
     }
 
     public function scopeByRole($query, $role)
