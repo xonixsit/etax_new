@@ -39,9 +39,8 @@ class ContactRequestController extends Controller
             if (filter_var($request->email, FILTER_VALIDATE_EMAIL)) {
                 Mail::raw('Thank you for contacting us. We have received your email and we will get back to you soon.
 
-Thanks ' . env('APP_NAME'), function ($message) use ($request) {
-                    $message->to($request->email);
-                    $message->subject('Thank you for contacting us');
+Thanks ' . config('app.name'), function ($message) use ($request) {
+                    $message->to($request->email)->subject('Thank you for contacting us');
                 });
             }
 

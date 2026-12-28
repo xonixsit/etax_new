@@ -128,6 +128,14 @@ return [
         'submenu' => []
     ],
 
+    'admin.stripe' => [
+        'text' => 'Stripe',
+        'url' => route('admin.stripe.dashboard'),
+        'icon' => 'fa fa-credit-card',
+        'type' => 'single',
+        'submenu' => []
+    ],
+
 ];
 
 ?>

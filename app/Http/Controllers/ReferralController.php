@@ -100,8 +100,7 @@ class ReferralController extends Controller
 
 
             Mail::raw('You are welcome to https://www.etaxplanner.com/ the invitation submitted by ' . $request->by_name, function ($message) use ($request) {
-                $message->to($request->email);
-                $message->subject('Refer a Friends!');
+                $message->to($request->email)->subject('Refer a Friends!');
             });
 
             $referral = Refer::create($request->all());

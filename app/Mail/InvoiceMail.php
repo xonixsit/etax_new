@@ -4,35 +4,36 @@ namespace App\Mail;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Content;
+use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 
 class InvoiceMail extends Mailable
 {
     use Queueable, SerializesModels;
 
-    /**
-     * Create a new message instance.
-     *
-     * @return void
-     */
-    public function __construct($invoice, $user, $invoice_link)
+    public function __construct(
+        public $invoice,
+        public $user,
+        public $invoice_link
+    ) {}
+
+    public function envelope(): Envelope
     {
-        $this->invoice = $invoice;
-        $this->user = $user;
-        $this->invoice_link = $invoice_link;
+        return new Envelope(
+            subject: 'An Invoice from ' . config('app.name') . '!',
+        );
     }
 
-    /**
-     * Build the message.
-     *
-     * @return $this
-     */
-    public function build()
+    public function content(): Content
     {
-        return $this->view('mail.invoice', [
-            'invoice' => $this->invoice,
-            'user' => $this->user,
-            'invoice_link' => $this->invoice_link
-        ])->subject("An Invoice from " . env('APP_NAME') . "!");
+        return new Content(
+            view: 'mail.invoice',
+            with: [
+                'invoice' => $this->invoice,
+                'user' => $this->user,
+                'invoice_link' => $this->invoice_link,
+            ]
+        );
     }
 }

@@ -4,31 +4,28 @@ namespace App\Mail;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Content;
+use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 
 class EmailOTPVerify extends Mailable
 {
     use Queueable, SerializesModels;
 
-    private $otp;
+    public function __construct(public $otp) {}
 
-    /**
-     * Create a new message instance.
-     *
-     * @return void
-     */
-    public function __construct($otp)
+    public function envelope(): Envelope
     {
-        $this->otp = $otp;
+        return new Envelope(
+            subject: 'OTP Verification',
+        );
     }
 
-    /**
-     * Build the message.
-     *
-     * @return $this
-     */
-    public function build()
+    public function content(): Content
     {
-        return $this->subject("OTP Verification")->view('mail.mail_otp_verify', ['otp' => $this->otp]);
+        return new Content(
+            view: 'mail.mail_otp_verify',
+            with: ['otp' => $this->otp]
+        );
     }
 }

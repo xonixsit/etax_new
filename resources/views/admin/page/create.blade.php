@@ -49,7 +49,7 @@
 
 @push('scripts')
     <script src="//cdnjs.cloudflare.com/ajax/libs/tinymce/4.8.0/tinymce.min.js"></script>
-    <script src="//cdn.jsdelivr.net/npm/slugify@1.6.5/slugify.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/slugify@1.6.5/slugify.min.js"></script>
     <script>
 
         $(document).ready(function () {
@@ -76,7 +76,7 @@
             ],
             toolbar: 'undo redo | formatselect | bold italic backcolor | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | removeformat | help',
             content_css: [
-                '//fonts.googleapis.com/css?family=Lato:300,300i,400,400i',
+                'https://googleapis.com/css?family=Lato:300,300i,400,400i',
                 '//www.tiny.cloud/css/codepen.min.css'
             ]
         });
